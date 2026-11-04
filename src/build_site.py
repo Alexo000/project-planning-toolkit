@@ -12,6 +12,8 @@ doc = f'''<!doctype html>
 <meta name="description" content="Take a project of your own from a hunch to something made: spin for a way in, write a brief, get research methods, try things out, plan, and look back.">
 <meta name="author" content="Alejandro Ramos Saavedra">
 <link rel="canonical" href="https://toolkit.ramos-saavedra.com/">
+<script>window.goatcounter={{path:function(p){{return location.host+p}}}}</script>
+<script data-goatcounter="https://alexo000.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alejandro Ramos Saavedra">
 <meta property="og:title" content="Project Planning Toolkit: from a hunch to something made">
