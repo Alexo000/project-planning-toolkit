@@ -77,21 +77,18 @@ function render(){
 }
 function renderEnd(){
   const by = k => S.order.filter(i => S.piles[i] === k);
-  const angry = by("angry"), pool = angry.length ? angry : (by("bin").length ? by("bin") : S.order);
+  const ORDER = ["angry","keep","bin","shrug"], NAME = Object.fromEntries(PILES.map(([k,l]) => [k,l]));
   const head = S.angriest != null
-    ? `<div class="big"><small>The one that made you angriest</small><p>${esc(POSITIONS[S.angriest])}</p></div><p class="hint">Keep this page open. You will need it in a minute.</p>`
-    : `<h1>${angry.length ? "Which one made you angriest?" : "Nothing made you angry. Which one would you argue with hardest?"}</h1><p class="hint">Tap one.</p>`;
-  const pick = `<div class="list">${pool.map(i => `<button type="button" class="item ${S.angriest === i ? "pick" : ""}" data-pick="${i}">${esc(POSITIONS[i])}</button>`).join("")}</div>`;
-  const rest = PILES.filter(([k]) => !(k === "angry" && angry.length) ).map(([k,l]) => { const a = by(k); if(k === pool_key(pool, by)) return ""; return a.length ? `<h2><i class="${k}">${l}</i> ${a.length}</h2><div class="list">${a.map(i => `<div class="item flat">${esc(POSITIONS[i])}</div>`).join("")}</div>` : ""; }).join("");
+    ? `<div class="big"><small>The one you want to argue about</small><p>${esc(POSITIONS[S.angriest])}</p></div><p class="hint">Keep this page open. You will need it in a minute. Tap another to change it.</p>`
+    : `<h1>Which one do you most want to argue about?</h1><p class="hint">For or against. Tap one.</p>`;
+  const groups = ORDER.map(k => { const a = by(k); return a.length ? `<h2><i class="${k}">${NAME[k]}</i> ${a.length}</h2><div class="list">${a.map(i => `<button type="button" class="item ${S.angriest === i ? "pick" : ""}" data-pick="${i}">${esc(POSITIONS[i])}</button>`).join("")}</div>` : ""; }).join("");
   const left = POSITIONS.length - S.order.length;
   app.innerHTML = `
   <div class="top"><b>Your piles</b><span>${S.order.length} sorted</span></div>
   ${head}
-  <h2><i class="angry">${angry.length ? "Angry" : "Pick from"}</i> ${pool.length}</h2>${pick}
-  ${rest}
+  ${groups}
   <div class="row">${left ? `<button type="button" class="link" data-back="1">Sort the other ${left}</button>` : "<span></span>"}<button type="button" class="link" data-reset="1">Start again</button></div>`;
 }
-function pool_key(pool, by){ for(const [k] of PILES){ const a = by(k); if(a.length && a.length === pool.length && a.every((v,n) => v === pool[n])) return k; } return null; }
 app.addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   if(b.dataset.sort){ const i = next(); if(i < 0) return; S.piles[i] = b.dataset.sort; S.order.push(i); }
