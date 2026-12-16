@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forty positions</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Forty positions: sort forty opinions about everyday things by your first reaction.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{ /* one column, one card, four big buttons at thumb height */
+  --bg:#ffffff; --ink:#111111; --muted:#666666; --line:#e2e2e2; --blue:#4a86e8;
+  --keep:#cfe8d5; --bin:#e6e6e6; --angry:#ffd0c9; --shrug:#fff2b0;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color-scheme:light;}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:560px;margin:0 auto;min-height:100%;padding:20px 20px 28px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.top b{font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.top span{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);width:0}
+.card{flex:1;display:flex;align-items:center;min-height:230px}
+.card p{margin:0;font-size:clamp(24px,6.4vw,34px);line-height:1.22;font-weight:700;text-wrap:balance}
+.hint{margin:0;font-size:15px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pile{border:0;border-radius:14px;padding:16px 14px;text-align:left;min-height:84px}
+.pile b{display:block;font-size:22px}
+.pile span{font-size:14px}
+.keep{background:var(--keep)} .bin{background:var(--bin)} .angry{background:var(--angry)} .shrug{background:var(--shrug)}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.link{background:none;border:0;padding:8px 0;font-size:15px;color:var(--blue);font-weight:600}
+.link[disabled]{color:var(--line);cursor:default}
+h1{margin:0;font-size:30px;line-height:1.15;text-wrap:balance}
+h2{margin:18px 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+h2 i{font-style:normal;border-radius:999px;padding:2px 10px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;text-align:left;font-size:17px;line-height:1.3;width:100%}
+.item.pick{border-color:var(--ink);background:var(--angry);font-weight:700}
+.item.flat{cursor:default}
+.big{border-radius:16px;background:var(--angry);padding:22px 20px}
+.big small{display:block;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.big p{margin:0;font-size:clamp(24px,6.4vw,32px);line-height:1.22;font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <div class="top"><b>Forty positions</b><span>40 left</span></div>
+  <div class="bar"><i></i></div>
+  <div class="card"><p>The junk drawer is the most truthful place in any house.</p></div>
+  <p class="hint">Tap your first reaction. Don’t analyse.</p>
+</main>
+<script>
+const POSITIONS = ["The junk drawer is the most truthful place in any house.", "The stadium is the last place a man can cry in public. That alone justifies the ticket price.", "A menu with photographs is more honest than a menu without.", "Your search history is the truest thing you’ve ever written.", "School uniform was right, and every morning since has been a small tax.", "The worn patch where everyone cuts the corner is a petition with more signatures than any campaign will ever get.", "Borrowed things hold friendships together. Returning everything promptly is a way of keeping people at a distance.", "A scar is a better souvenir than a photo. The body’s records don’t get deleted.", "Arguing politics at Christmas dinner is a duty, not a faux pas. The taboo is how nothing ever changes.", "Contactless made money imaginary, and imaginary money doesn’t hurt enough.", "Art you don’t get is not failing you, and you are not failing it. Walking past quickly is a valid review.", "Things too nice to use are doing their job perfectly. The unlit candle is complete.", "“What do you do?” is the rudest question, and we ask it within the first minute.", "Leftovers taste better because they’ve stopped trying.", "Screenshots are collecting, and your folder of them is already an archive with a point of view.", "Being known completely by one person is worth more than being liked by everyone. We’ve got the ratio backwards.", "Reading your horoscope isn’t believing it. It’s the one minute of the day something talks about you.", "Doctors’ waiting rooms should ban phones. Dread deserves your full attention.", "You can’t name your councillors and you have opinions about American politics. That’s not being informed, it’s watching telly.", "Bin day is the neighbourhood’s only synchronised ritual, and it deserves more ceremony than it gets.", "The clothes you wear at home are the real you. Everything in the wardrobe is costume.", "Autocorrect is making everyone write like the same one person.", "Supporting a winning team teaches you nothing. Fandom only counts when it costs.", "Picky eating is a coherent aesthetic position, not a failure of character.", "Prices should be memorised. Not knowing what milk costs is how they get you.", "The birthday card is the last place you’ll ever see your friends’ handwriting. That alone justifies the card.", "A quiet street is a failed street.", "Talking about the weather is not small talk. It’s the last subject strangers are still allowed to share.", "Copying something you love, exactly, teaches more than making something original badly.", "Second-hand clothes carry their previous owner. That’s the appeal, not the discount.", "You should keep one room, one drawer, one hour a day that the person you live with has no access to. Love without a locked door curdles.", "Strangers can identify you by your walk. You can’t. You should study it like you study your face.", "The people filming the concert aren’t missing the moment. They’re the only ones who believe it’s worth keeping.", "Eating the same lunch every day isn’t boring, it’s freedom. The decision spent once, reclaimed daily.", "The 2am Wikipedia spiral teaches more than any module, because nobody assigned it.", "Ugly photos are the true archive. Deleting them is rewriting history in your own favour.", "You know your city by heart or you don’t know it at all. The map keeps you a tourist everywhere, including home.", "Repairs should show. An invisible mend is a small lie.", "The CV is the least honest genre of writing, and it’s the only one graded as if it were sworn testimony.", "Signing a petition is the end of caring, not the start. It’s how you file an opinion away."];
+const PILES = [["keep","Keep","I’d defend this"],["bin","Bin","I’d argue against it"],["angry","Angry","it annoys me"],["shrug","Shrug","it leaves me cold"]];
+const KEY = "forty-positions-v1";
+let S = {piles:{}, order:[], angriest:null, stopped:false};
+function load(d){ if(d && d.piles) S = Object.assign(S,d); else { try{ const t = localStorage.getItem(KEY); if(t) S = Object.assign(S, JSON.parse(t)); }catch(e){} } render(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const next = () => POSITIONS.findIndex((_, i) => !S.piles[i]);
+const app = document.getElementById("app");
+function render(){
+  const i = next(), done = S.order.length;
+  if(i < 0 || S.stopped) return renderEnd();
+  app.innerHTML = `
+  <div class="top"><b>Forty positions</b><span>${POSITIONS.length - done} left</span></div>
+  <div class="bar"><i style="width:${done / POSITIONS.length * 100}%"></i></div>
+  <div class="card"><p>${esc(POSITIONS[i])}</p></div>
+  <p class="hint">Tap your first reaction. Don’t analyse.</p>
+  <div class="grid">${PILES.map(([k,l,d]) => `<button type="button" class="pile ${k}" data-sort="${k}"><b>${l}</b><span>${d}</span></button>`).join("")}</div>
+  <div class="row"><button type="button" class="link" data-undo="1" ${done ? "" : "disabled"}>Undo last</button>${done >= 10 ? `<button type="button" class="link" data-stop="1">Stop here and see my piles</button>` : ""}</div>`;
+}
+function renderEnd(){
+  const by = k => S.order.filter(i => S.piles[i] === k);
+  const angry = by("angry"), pool = angry.length ? angry : (by("bin").length ? by("bin") : S.order);
+  const head = S.angriest != null
+    ? `<div class="big"><small>The one that made you angriest</small><p>${esc(POSITIONS[S.angriest])}</p></div><p class="hint">Keep this page open. You will need it in a minute.</p>`
+    : `<h1>${angry.length ? "Which one made you angriest?" : "Nothing made you angry. Which one would you argue with hardest?"}</h1><p class="hint">Tap one.</p>`;
+  const pick = `<div class="list">${pool.map(i => `<button type="button" class="item ${S.angriest === i ? "pick" : ""}" data-pick="${i}">${esc(POSITIONS[i])}</button>`).join("")}</div>`;
+  const rest = PILES.filter(([k]) => !(k === "angry" && angry.length) ).map(([k,l]) => { const a = by(k); if(k === pool_key(pool, by)) return ""; return a.length ? `<h2><i class="${k}">${l}</i> ${a.length}</h2><div class="list">${a.map(i => `<div class="item flat">${esc(POSITIONS[i])}</div>`).join("")}</div>` : ""; }).join("");
+  const left = POSITIONS.length - S.order.length;
+  app.innerHTML = `
+  <div class="top"><b>Your piles</b><span>${S.order.length} sorted</span></div>
+  ${head}
+  <h2><i class="angry">${angry.length ? "Angry" : "Pick from"}</i> ${pool.length}</h2>${pick}
+  ${rest}
+  <div class="row">${left ? `<button type="button" class="link" data-back="1">Sort the other ${left}</button>` : "<span></span>"}<button type="button" class="link" data-reset="1">Start again</button></div>`;
+}
+function pool_key(pool, by){ for(const [k] of PILES){ const a = by(k); if(a.length && a.length === pool.length && a.every((v,n) => v === pool[n])) return k; } return null; }
+app.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.sort){ const i = next(); if(i < 0) return; S.piles[i] = b.dataset.sort; S.order.push(i); }
+  else if(b.dataset.undo){ const i = S.order.pop(); if(i != null) delete S.piles[i]; }
+  else if(b.dataset.stop){ S.stopped = true; }
+  else if(b.dataset.back){ S.stopped = false; }
+  else if(b.dataset.pick){ S.angriest = +b.dataset.pick; }
+  else if(b.dataset.reset){ if(b.dataset.sure){ S = {piles:{}, order:[], angriest:null, stopped:false}; } else { b.dataset.sure = 1; b.textContent = "Tap again to clear everything"; return; } }
+  save(); render(); if(b.dataset.pick || b.dataset.stop) scrollTo(0,0);
+});
+const hot = window.claude && window.claude.hot;
+if(hot && hot.snapshot) hot.snapshot(() => S);
+if(hot && hot.ready) hot.ready(load); else load(hot && hot.data);
+</script>
+</body>
+</html>
